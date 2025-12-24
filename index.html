@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صفحه شخصی من</title>
+    <script src="main.js"></script>
+    <!-- لینک فونت وزیرمتن از CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- هدر سایت با لوگو -->
+   <header class="site-header">
+    <div class="container">
+        <a href="index.html" class="logo">&lt;AMKD/&gt;</a>
+        <nav>
+            <ul>
+                <li><a href="#about" class="nav-link">درباره من</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+    <!-- هیرو سکشن در بالای صفحه -->
+    <section class="hero-section">
+        <img src="kesh-in-aut.webp" alt="عکس هیرو" class="hero-image">
+    </section>
+
+    <!-- سکشن اصلی برای محتوای زیر هیرو -->
+    <section class="main-content">
+        <div class="container">
+            <!-- باکس عکس پروفایل، نام و توضیحات -->
+            <div class="profile-box">
+                <img src="profile.jpg" alt="عکس پروفایل" class="profile-pic">
+                <h1 class="name">امیرحسین کش‌دهقان</h1>
+                <p class="bio">دانشجوی ریاضیات و کاربردها دانشگاه صنعتی امیرکبیر</p>
+            </div>
+
+            <!-- لینک‌های شبکه‌های اجتماعی -->
+            <div class="social-links">
+                <a href="https://youtube.com/@amirhosseinkeshdehghan" target="_blank" class="social-link youtube">یوتیوب</a>
+                <a href="https://instagram.com/amirhosseinkeshdehghan" target="_blank" class="social-link instagram">اینستاگرام</a>
+                <a href="https://twitter.com/amirhosseinkd" target="_blank" class="social-link twitter">اکس (توییتر)</a>
+                <a href="https://linkedin.com/in/amirhosseinkd" target="_blank" class="social-link linkedin">لینکدین</a>
+                <a href="https://github.com/amirhosseinkd" target="_blank" class="social-link github">گیت‌هاب</a>
+            </div>
+        </div>
+    </section>
+    <section class="about-me" id="about">
+    <div class="information">
+        <h1 class="title">درباره من</h1>
+        <p class="description">من امیرحسین کش‌دهقان هستم، دانشجوی ریاضیات و کاربردها در دانشگاه صنعتی امیرکبیر. از ۱۳ سالگی با یوتیوب آشنا شدم و بیشتر وقتم را صرف تماشای ویدیوهای مختلف در این پلتفرم کردم. همین علاقه باعث شد که به دنیای دیجیتال کنجکاو شوم و به دنبال مهارت‌آموزی بروم.
+برای توسعه مهارت‌هایم، به یادگیری طراحی سایت روی آوردم و کم‌کم در این مسیر پیشرفت کردم. اما در نهایت متوجه شدم که چیزی که واقعاً از آن لذت می‌برم، صرفاً طراحی سایت نیست، بلکه تولید محتوا درباره چیزهایی است که یاد می‌گیرم و تجربه می‌کنم.
+
+</p>
+    </div>
+</section>
+<h2 style="text-align: center;">آخرین ویدیوهای کانال من</h2>
+<div class="latest-vids"></div>
+
+<script>
+    const API_KEY = "AIzaSyAzxW-5mQ05j_BX0AHMPSj2pxg3duyEIaQ"; // کلید API را اینجا بگذار
+    const CHANNEL_ID = "UCyLJlvr08js35gLtiSCDbvQ"; // آیدی کانال را اینجا بگذار
+    const MAX_RESULTS = 4;
+
+    async function fetchVideos() {
+        const url = `https://www.googleapis.com/youtube/v3/search?key=${API_KEY}&channelId=${CHANNEL_ID}&part=snippet&type=video&order=date&maxResults=${MAX_RESULTS}`;
+        const response = await fetch(url);
+        const data = await response.json();
+
+        let videoContainer = document.querySelector(".latest-vids");
+        videoContainer.innerHTML = ""; 
+
+        data.items.forEach(item => {
+            let videoId = item.id.videoId;
+            let videoFrame = `
+                <div class="video-item">
+                    <iframe src="https://www.youtube.com/embed/${videoId}" frameborder="0" allowfullscreen></iframe>
+                    <p>${item.snippet.title}</p>
+                </div>
+            `;
+            videoContainer.innerHTML += videoFrame;
+        });
+    }
+
+    fetchVideos();
+</script>
+</body>
+</html>
